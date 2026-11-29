@@ -2,8 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle:
-
+subtitle: AI Researcher · Techo Startup Center
 profile:
   align: right
   image: prof_pic.jpg
@@ -26,7 +25,15 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Dr. Kimchheang Chhea is an AI Researcher at Techo Startup Center (TSC). He earned his Ph.D. in the AI, IoT, and Big Data from Chung-Ang University, and B. Eng. in Electrical and Electronics from Institute of Technology of Cambodia.
-His research focuses on the intersection of wireless communications, network optimization, and artificial intelligence, with particular emphasis on physical layer security, UAV and satellite communications, AI-driven wireless systems, and large language models (LLMs). His work explores intelligent and scalable solutions for next-generation networks/systems by integrating advanced optimization techniques with emerging AI technologies.
+I am an AI researcher at Techo Startup Center (TSC) in Phnom Penh, Cambodia. My work brings together artificial intelligence, wireless communications, and network optimization, with a growing interest in large language models and practical AI systems.
 
-Prior to his current role, he worked as an Engineer at FLYNIX in South Korea, and served as a Laboratory Manager and Teaching Assistant in the School of Electrical and Electronics Engineering at Chung-Ang University.
+I received my Ph.D. in AI, IoT, and Big Data from Chung-Ang University in South Korea and my B.Eng. in Electrical and Electronics from the Institute of Technology of Cambodia. Before joining TSC, I worked as an engineer at FLYNIX and served as a laboratory manager and teaching assistant at Chung-Ang University.
+
+## Research interests
+
+- **Artificial intelligence:** deep learning, reinforcement learning, and large language models.
+- **Intelligent networks:** network optimization, AI-driven wireless systems, and resource allocation.
+- **UAV and satellite communications:** aerial networks and next-generation connectivity.
+- **Secure communications:** physical layer security and energy-efficient wireless systems.
+
+Explore my [publications]({{ '/publications/' | relative_url }}) or read my [blog]({{ '/blog/' | relative_url }}).
