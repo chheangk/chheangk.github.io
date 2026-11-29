@@ -35,8 +35,8 @@
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(25, Math.min(100, Math.round(w * h / 14500)));
-      points = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * 1.35, vy: (Math.random() - .5) * 1.35, r: 1.2 + Math.random() * .8 }));
+      const count = Math.max(18, Math.min(65, Math.round(w * h / 22000)));
+      points = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .65, vy: (Math.random() - .5) * .65, r: .9 + Math.random() * .65 }));
       draw(0);
     }
     function line(a, b, alpha) {
@@ -44,12 +44,12 @@
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
     function draw(step) {
-      ctx.clearRect(0, 0, w, h); ctx.lineWidth = .85;
-      const reach = 230, range = 150;
+      ctx.clearRect(0, 0, w, h); ctx.lineWidth = .65;
+      const reach = 175, range = 140;
       for (const p of points) {
         if (pointer.active && playing()) {
           const dx = pointer.x - p.x, dy = pointer.y - p.y, d = Math.hypot(dx, dy);
-          if (d > 1 && d < reach) { const force = (1 - d / reach) * 1.6 * step; p.x += dx / d * force; p.y += dy / d * force; }
+          if (d > 1 && d < reach) { const force = (1 - d / reach) * .75 * step; p.x += dx / d * force; p.y += dy / d * force; }
         }
         p.x += p.vx * step; p.y += p.vy * step;
         if (p.x < 0 || p.x > w) p.vx *= -1;
@@ -60,15 +60,15 @@
         const p = points[i];
         for (let j = i + 1; j < points.length; j++) {
           const q = points[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < range) line(p, q, (dark ? .33 : .26) * (1 - d / range));
+          if (d < range) line(p, q, (dark ? .20 : .15) * (1 - d / range));
         }
         let glow = 0;
         if (pointer.active && playing()) {
           const d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-          if (d < reach) { glow = 1 - d / reach; line(p, pointer, .65 * glow); }
+          if (d < reach) { glow = 1 - d / reach; line(p, pointer, .33 * glow); }
         }
-        ctx.fillStyle = "rgba(" + rgb + "," + ((dark ? .46 : .38) + glow * .4) + ")";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + glow * 1.6, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = "rgba(" + rgb + "," + ((dark ? .34 : .25) + glow * .22) + ")";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r + glow * .8, 0, 2 * Math.PI); ctx.fill();
       }
     }
     function tick() {
